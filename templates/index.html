@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="top-bar">
+    <a href="/add" class="btn primary">+ Add Task</a>
+
+    <form method="GET" class="search">
+        <input type="text" name="search" value="{{ search }}" placeholder="Search tasks">
+        <button class="btn info">Search</button>
+    </form>
+</div>
+
+{% for task in tasks %}
+<div class="task-card">
+
+    {% if task.completed == 1 %}
+        <h3 class="completed">{{ task.title }}</h3>
+        <p class="completed">{{ task.description }}</p>
+    {% else %}
+        <h3>{{ task.title }}</h3>
+        <p>{{ task.description }}</p>
+    {% endif %}
+
+    <div class="actions">
+        {% if task.completed == 0 %}
+            <a href="/complete/{{ task.id }}" class="btn success">Complete</a>
+        {% else %}
+            <a href="/undo/{{ task.id }}" class="btn warning">Undo</a>
+        {% endif %}
+
+        <a href="/edit/{{ task.id }}" class="btn info">Edit</a>
+        <a href="/delete/{{ task.id }}" class="btn danger">Delete</a>
+    </div>
+
+</div>
+{% endfor %}   <!-- ✅ THIS WAS MISSING -->
+
+{% endblock %}
